@@ -1,0 +1,20 @@
+TrackLab 校园离线矢量数据
+
+© OpenStreetMap contributors
+地图数据来源及署名 https://www.openstreetmap.org/copyright
+原始数据和本目录中派生的两份 JSON 数据库均按 Open Data Commons Open Database License 1.0（ODbL）提供。
+https://opendatacommons.org/licenses/odbl/1-0/
+
+校区索引与原始 OSM XML 下载地址
+
+长安校区 changan.json
+https://www.openstreetmap.org/way/273391732
+https://api.openstreetmap.org/api/0.6/map?bbox=108.7455,34.019,108.775,34.041
+
+友谊校区 youyi.json
+https://www.openstreetmap.org/way/177231509
+https://api.openstreetmap.org/api/0.6/map?bbox=108.902,34.2392,108.9192,34.2535
+
+数据于 2026-12-22 UTC 获取。经筛选分类，按矩形裁剪道路及步道，省略未闭合、越出范围的面和未拼合的多边形关系。坐标为 WGS-84，点按经度、纬度排列。图层可能不完整，场地轮廓不代表跑道中心线，校区边界不代表任何运动项目的有效区域。请自行核对实际场地。
+
+APK 中的 assets/maps/changan.json、assets/maps/youyi.json 是可直接读取的完整派生数据库。离线查看时无需访问上述网址。重建时分别将两个 XML 文件保存为 changan.osm 和 youyi.osm，运行源码包的 mobile/tools/Build-CampusData.py，参数为存放两个 XML 文件的目录。后续重新获取的数据可能有所不同。

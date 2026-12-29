@@ -1,0 +1,17 @@
+TrackLab Mobile | Third-party software
+
+JTS Topology Suite 1.20.0 (jts-core)
+https://github.com/locationtech/jts/blob/1.20.0/LICENSES.md
+Distributed under the Eclipse Distribution License 1.0 (JTS-EDLv1.txt).
+JTS also contains contributions from GeoTools (JTS-OSGEO.txt).
+
+Kotlin standard library for JVM 2.2.21
+https://github.com/JetBrains/kotlin/blob/v2.2.21/license/README.md
+Kotlin-COPYRIGHT.txt and Apache-2.0.txt cover the Kotlin standard library.
+The library also contains code derived from the following projects.
+
+* GWT, (C) 2007-08 Google Inc. (Apache-2.0.txt)
+* Guava UnsignedLongs, (C) 2011 The Guava Authors (Apache-2.0.txt)
+* ThreeTenBP (Kotlin-ThreeTenBP.txt)
+* Boost special math functions, Copyright Eric Ford & Hubert Holin 2001
+  (Kotlin-Boost.txt)

@@ -1,0 +1,109 @@
+{
+  "environment": "Android 16 AVD, API 36. Independent GPS observer, synthetic standard fixture only.",
+  "physicalDevice": false,
+  "mobileApkSha256": "E1FC0BAAB01F2EE5122A642D56ADE420A3087B2083A5E3486D7B4DF8EA1FB434",
+  "observerApkSha256": "197C76B4BC835B6065F5AD0C58119BC79120D772BA99C98DB4C09E95A2D17879",
+  "target": {
+    "distanceMeters": 400,
+    "elapsedSeconds": 144,
+    "paceSecondsPerKm": 360
+  },
+  "runs": [
+    {
+      "run": "1",
+      "system": "Android SDK built for x86_64",
+      "android": "16",
+      "api": 36,
+      "status": "pass",
+      "controllerMetres": 400,
+      "sent": 145,
+      "received": 145,
+      "allMock": true,
+      "allInside": true,
+      "distanceMeters": 399.59485960006714,
+      "elapsedSeconds": 144.00232431,
+      "paceSecondsPerKm": 360.37081271296665,
+      "maxGapSeconds": 1.006121159,
+      "comparison": {
+        "status": "pass",
+        "paired": true,
+        "verified": true,
+        "reasons": [],
+        "delta": {
+          "metres": -0.40514039993286133,
+          "seconds": 0.0023243100000058803,
+          "secondsPerKm": 0.37081271296665363
+        },
+        "tolerance": {
+          "metres": 8,
+          "seconds": 2,
+          "secondsPerKm": 15
+        }
+      }
+    },
+    {
+      "run": "2",
+      "system": "Android SDK built for x86_64",
+      "android": "16",
+      "api": 36,
+      "status": "pass",
+      "controllerMetres": 400,
+      "sent": 145,
+      "received": 145,
+      "allMock": true,
+      "allInside": true,
+      "distanceMeters": 399.59480261802673,
+      "elapsedSeconds": 144.002928964,
+      "paceSecondsPerKm": 360.3723772695127,
+      "maxGapSeconds": 1.013735303,
+      "comparison": {
+        "status": "pass",
+        "paired": true,
+        "verified": true,
+        "reasons": [],
+        "delta": {
+          "metres": -0.4051973819732666,
+          "seconds": 0.0029289640000058625,
+          "secondsPerKm": 0.3723772695126968
+        },
+        "tolerance": {
+          "metres": 8,
+          "seconds": 2,
+          "secondsPerKm": 15
+        }
+      }
+    },
+    {
+      "run": "3",
+      "system": "Android SDK built for x86_64",
+      "android": "16",
+      "api": 36,
+      "status": "pass",
+      "controllerMetres": 400,
+      "sent": 145,
+      "received": 145,
+      "allMock": true,
+      "allInside": true,
+      "distanceMeters": 399.5948588848114,
+      "elapsedSeconds": 144.001919144,
+      "paceSecondsPerKm": 360.3697994160392,
+      "maxGapSeconds": 1.01196833,
+      "comparison": {
+        "status": "pass",
+        "paired": true,
+        "verified": true,
+        "reasons": [],
+        "delta": {
+          "metres": -0.40514111518859863,
+          "seconds": 0.001919143999998596,
+          "secondsPerKm": 0.36979941603919997
+        },
+        "tolerance": {
+          "metres": 8,
+          "seconds": 2,
+          "secondsPerKm": 15
+        }
+      }
+    }
+  ]
+}

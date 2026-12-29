@@ -10,3 +10,5 @@ dist/
 *.keystore
 *.log
 .vs/
+.gradle/
+mobile/reports/

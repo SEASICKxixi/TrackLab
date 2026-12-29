@@ -1,0 +1,19 @@
+// Runs the same resource compiler, embedded Kotlin compiler, D8, and signing
+// checks as the PowerShell entrypoint. No remote plugin resolution required.
+def buildCommand = ['pwsh.exe', '-NoProfile', '-File', file('Build.ps1').absolutePath,
+                    '-GradleHome', gradle.gradleHomeDir.absolutePath]
+tasks.register('check', Exec) {
+    group = 'verification'
+    description = 'Run TrackLab geometry, timing, and import tests on the JVM.'
+    commandLine buildCommand + ['-TestOnly']
+}
+tasks.register('assembleDebug', Exec) {
+    group = 'build'
+    description = 'Create the developer-signed TrackLab-Mobile.apk.'
+    commandLine buildCommand + ['-SkipTests']
+    mustRunAfter 'check'
+}
+tasks.register('build') {
+    group = 'build'
+    dependsOn 'check', 'assembleDebug'
+}

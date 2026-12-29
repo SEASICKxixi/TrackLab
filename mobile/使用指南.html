@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'">
+<title>TrackLab Mobile 1.2 · 校区地图与定位回放</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f7f7;color:#153547;font:16px/1.72 system-ui,"Microsoft YaHei",sans-serif}main,header>div,footer{width:min(1120px,92%);margin:auto}header{background:#102f41;color:#fff;padding:36px 0 32px}header div>p:first-child{letter-spacing:.1em;color:#83e2ce;font-weight:700}h1,h2,p{margin:0 0 10px}h1{font-size:clamp(25px,4vw,44px);letter-spacing:.015em;line-height:1.35}header p{max-width:52em;color:#d7ebe9}header b{color:#fff}nav{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:20px;padding-top:16px;border-top:1px solid #406474}nav b{font-size:22px;margin-right:5px}nav span{color:#abdbd2}main{padding-top:24px}figure{margin:0 0 24px;padding:18px 22px;background:#dff3ed;border-radius:14px}figure p:last-child,p:last-child{margin-bottom:0}h2{font-size:20px;line-height:1.4}small{color:#007461;font-weight:800;letter-spacing:.1em}article{display:grid;grid-template-columns:46% 1fr;background:white;overflow:hidden;box-shadow:0 3px 12px #19374508;border:1px solid #dbe6e7;border-radius:18px}article a{padding:14px;display:flex;align-items:center;justify-content:center;cursor:zoom-in;background:#e7eeef}img{width:100%;height:auto;border-radius:12px}section{padding:22px 18px;align-self:center}section p,footer{color:#446171}section h2{margin-top:10px}strong,b{color:#006355}code{font-size:.93em;overflow-wrap:anywhere}a{color:#006c61}aside{background:white;border-left:4px solid #008673;padding:18px 24px;margin:24px 0}footer{padding-bottom:40px}.steps{display:grid;grid-template-columns:1fr 1fr;gap:18px}.hint{font-size:14px;color:#486574;margin-bottom:15px}
+nav a{color:#abebdf;text-underline-offset:4px}[id]{scroll-margin-top:20px}#preview ol{padding-left:1.3em;margin:12px 0}#preview li{margin-bottom:8px}
+@media(max-width:960px){.steps{grid-template-columns:1fr}article{grid-template-columns:min(230px,44%) 1fr}section{padding:16px}}
+@media(max-width:530px){header{padding:28px 0 18px}article a{padding:7px}section{padding:13px}section h2{font-size:17px}section p{font-size:14px}nav{gap:10px 16px}nav b{font-size:18px}nav span{font-size:14px}figure{padding:16px}}
+@media print{article,aside{break-inside:avoid}header{background:#fff;color:#102f41}header p,header b,nav span{color:#102f41}.steps{grid-template-columns:1fr 1fr}article{display:block}article a{padding:0}img{width:135px}section{padding:8px;font-size:12px}}
+.pip-guide{display:grid;grid-template-columns:180px minmax(0,1fr);align-items:center;gap:24px}.pip-guide h2{margin-bottom:14px}.pip-guide ol{padding-left:1.3em;margin:0}.pip-guide li{margin:0 0 8px}.mini-screen{background:#f3f8f7;border:4px solid #123347;border-radius:19px;overflow:hidden;box-shadow:0 6px 18px #19374522;position:relative}.mini-screen img{border-radius:0;display:block}.preview{position:absolute;width:74%;background:#123347;color:white;right:4%;top:24%;border-radius:8px;box-shadow:0 3px 12px #12334744;border:1px solid #284959;font-size:9px;line-height:1.3}.preview div{padding:4px 7px;display:flex;justify-content:space-between}.preview span:first-child{color:#74e3c5}.preview i{display:block;overflow:hidden;background:#dcebe6 url('docs/mobile.png') center 25.8% / 117% auto;height:51px;border-radius:0 0 7px 7px}.pip-example{margin:0}.pip-example figcaption{text-align:center;font-size:12px;color:#526a77;margin-top:8px}figure.pip-example{padding:0;background:none}
+.compare{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}.compare th,.compare td{padding:9px;border-bottom:1px solid #dae6e8;white-space:nowrap}.compare th{color:#016e5e;background:#e7f4f1}.summary{overflow:auto;margin-bottom:12px}
+@media(max-width:680px){.pip-guide{grid-template-columns:1fr;gap:14px}.pip-example{width:180px;justify-self:center}.compare{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div><p>TRACKLAB MOBILE　/　1.2 安卓真机指南</p>
+<h1>在手机上画一圈，验证定位回放</h1>
+<p>在<b>控制端</b>选校区、画路线、设配速。用同一部手机上的<b>观察器</b>查看 Android 实际交付的模拟 GPS 点。两款应用和内置校区地图均可离线使用。</p>
+<nav><a href="#maps">两校区画线</a><a href="#preview">预览起点与验证</a><a href="#example">400 米入门示例</a></nav></div></header>
+<main><figure><h2>安装前准备</h2>
+<p>解压后，把 <strong>TrackLab-Mobile.apk</strong> 和 <strong>TrackLab-Observer.apk</strong> 传到同一台测试手机，分别在文件管理器里安装。支持 Android 11 起，无需 Root。手动安装与回放都不用 USB 调试。也可用 <a href="tools/Install-Phone.ps1">Windows USB 安装脚本</a>。</p>
+<p>打开手机定位，在「开发者选项」→「选择模拟位置信息应用」中指定 <strong>TrackLab Mobile</strong>。按提示允许两款应用在使用期间访问精确位置、发送通知。首次使用可先跑<a href="#example">内置 400 米示例</a>，场地为虚构坐标。</p>
+<p><strong>预览起点和回放都会改变整台手机的 GPS。</strong>其他应用也可能读到模拟位置。请在授权测试设备上操作，先暂停导航等依赖真实定位的任务。</p></figure>
+<h2 id="maps">两校区离线地图 · 在指定地点画圈</h2>
+<p class="hint">第 03 步任选一种画法。点击图片可放大，用浏览器返回键继续阅读。地图仅覆盖内置区域，范围外显示坐标格网。</p>
+<div class="steps">
+<article><a href="docs/campus12.png" aria-label="查看大图，选择校区"><img src="docs/campus12.png" width="1260" height="2800" alt="长安校区离线地图与画线工具"></a><section><small>01</small><h2>选择校区</h2><p>在控制端首页点<strong>「地图画线」</strong>，选「长安校区」或「友谊校区」。长安校区可搜「云天苑操场」或「星天苑操场」。切换校区前先保存要保留的路线。</p></section></article>
+<article><a href="docs/youyi12.png" aria-label="查看大图，找到场地"><img src="docs/youyi12.png" width="1260" height="2800" alt="友谊校区全览"></a><section><small>02</small><h2>找到场地</h2><p>点<strong>「找地点」</strong>，例如在友谊校区搜「西北工业大学田径场」。选中后地图移到场地，仍需点图画线。拖动空白处平移，双指缩放，点「全览」查看全貌。</p></section></article>
+<article><a href="docs/circle12.png" aria-label="查看大图，画圆"><img src="docs/circle12.png" width="1260" height="2800" alt="长安校区云天苑操场圆形路线，半径 40 米"></a><section><small>03 A</small><h2>画圆</h2><p>选<strong>「画圆」</strong>，轻点地图定圆心，拖动圆心可微调。点「半径」输入 5 至 3000 米。图中半径 40 米，一圈约 251.3 米。也可点「输坐标」，依次填 WGS-84 纬度和经度。不要直接填高德或百度坐标。</p></section></article>
+<article><a href="docs/trace12.png" aria-label="查看大图，沿跑道手绘"><img src="docs/trace12.png" width="1260" height="2800" alt="友谊校区田径场上逐点绘制的闭环"></a><section><small>03 B</small><h2>沿跑道手绘</h2><p>椭圆跑道可改选<strong>「手绘闭环」</strong>。从起点开始沿跑道依次点至少三处，弯道多点几次。末点会自动连回起点。拖动节点调整位置，或点「撤销」「反向」。</p></section></article>
+<article><a href="docs/fence12.png" aria-label="查看大图，圈定允许范围"><img src="docs/fence12.png" width="1260" height="2800" alt="蓝色虚线区域包围绿色手绘路线"></a><section><small>04　可选</small><h2>圈定允许范围</h2><p>选<strong>「限定区域」</strong>，沿边界依次点至少三个顶点。确认绿色路线连同最后回到起点的一段都在蓝色虚线内。越界时拖动节点修正。跳过此步会自动按路线外接矩形向外扩 20 米。</p></section></article>
+<article><a href="docs/prep12.png" aria-label="查看大图，保存并准备回放"><img src="docs/prep12.png" width="1260" height="2800" alt="已准备的 90 米短测与底部预览起点按钮"></a><section><small>05</small><h2>保存并准备回放</h2><p>点<strong>「保存并使用」</strong>并命名。默认距离为一圈，超过一圈会循环。匀速模式下，从距离、时长、配速中选两项填写。每公里限 3:00–12:00。图中将距离改为 90 米，配速 6:00，约 32 秒。点「准备回放」。</p></section></article>
+</div>
+<p class="hint">操场轮廓仅供参考。实际跑道线和受测应用认可的区域需另行确认。地图数据 © OpenStreetMap contributors，按 ODbL 提供。<a href="assets/maps/NOTICE.txt">查看来源和许可</a>。</p>
+<aside id="preview"><h2>先用观察器验证自定义路线</h2>
+<ol><li>控制端显示「已准备」时尚未发点。点<strong>「打开观察器」</strong>，确认选中「自定义路线」，点「开始观察」。从最近任务切回控制端。</li>
+<li>核对静止位置时，先用观察器 1.2.1 开始观察，再切回控制端点<strong>「预览起点 · 先发送静止位置」</strong>并确认。点「小窗」，让两个应用都可见。预览最多 2 分钟，观察器单独显示预览点数、模拟坐标与相对首点的最大漂移。请核对路线第一个点，漂移很小也可能偏离预期起点。此时运动距离和时长均为零。仅做预览时，点控制端「停止」后结束观察。</li>
+<li>点控制端右上角<strong>「小窗」</strong>，让观察器全屏，保持亮屏。下拉通知栏，展开 <strong>TrackLab Mobile</strong> 通知，点「开始回放」。观察器的距离应随小窗计时增加。</li>
+<li>回放结束后点「结束观察」，核对轨迹、距离、时长和模拟标记。自定义区域由控制端检查，观察器只测接收结果。需要留存时先导出两端报告。</li></ol>
+<h2>西工大体育能收到这些位置吗？</h2>
+<p>TrackLab 通过 Android 官方模拟位置接口发送 GPS，所有位置均保留系统模拟标记。西工大体育可能使用其他定位来源或拒绝模拟位置。观察器收到数据，仍无法保证西工大体育会记录。TrackLab 不接管其他应用，也不模拟计步、绕过限制或代为提交。</p>
+<p><strong>仅在获准的测试环境中另行验证。</strong>联网应用可能即时同步，放弃记录也无法保证撤回已同步的数据。勿用于正式考核。</p>
+<ol><li>在受测应用打开运动页，暂不开始。到控制端选好已保存的校区路线，点「准备回放」→「预览起点」并确认。点「小窗」返回受测应用，这一轮无需同时运行观察器。</li>
+<li>先看受测应用是否定位到预期起点。若它接受测试位置，手动点「开始运动」，再从 TrackLab Mobile 通知点「开始回放」。两个应用独立计时，起止时间差会影响平均配速。</li>
+<li>若起点不对、轨迹不动或应用拒绝模拟位置，请停止测试，向应用方申请测试模式。结束后确认控制端已停止，手动结束并放弃测试记录。在开发者选项将模拟位置应用设为「无」，检查正常定位已恢复。</li></ol></aside>
+<h2 id="example">内置 400 米示例 · 每公里 6:00，用时 2:24</h2>
+<p>只想确认手机能否收发模拟 GPS 点时，可跳过地图和起点预览，按下面 8 步操作。已画好的路线请先保存到「路线库」。</p>
+<aside class="pip-guide">
+<figure class="pip-example"><div class="mini-screen"><img src="docs/live.png" alt="观察器显示接收距离和轨迹" width="720" height="1440"><div class="preview"><div><span>回放中</span><span>0:22</span><span>61 米</span></div><i></i></div></div><figcaption>小窗与观察器的位置示意</figcaption></figure>
+<div><small>iQOO　/　OriginOS</small><h2>让两个应用同时可见</h2>
+<ol><li>完成第 4 步，看到观察器显示「等待示例起点」。</li>
+<li>从最近任务切回已准备的 TrackLab Mobile，点右上角的<strong>「小窗」</strong>。看到观察器全屏、控制端缩成画中画后，再从通知开始。</li>
+<li>保持亮屏。观察器的接收距离和小窗的计时应同时增加。小窗可以拖动，别挡住「结束观察」。</li></ol>
+<p>若小窗打不开，请检查控制端的画中画权限，或手动分屏。若只有一边在更新，请停止本次测试，确认两款应用都可见后再试。</p></div></aside>
+<p class="hint">以下示例截图取自 Android 16 的 1.0.0 版。从 1.1.0 起，准备后右上角的「使用指南」会变成「小窗」。1.2 版的底栏另有可选的「预览起点」。</p>
+<div class="steps"><article><a href="docs/guide.png" aria-label="查看大图，选定模拟位置应用"><img src="docs/guide.png" width="720" height="1440" alt="选定模拟位置应用的安卓截图"></a><section><small>01</small><h2>选定模拟位置应用</h2><p>打开手机定位。在「开发者选项」中找到「选择模拟位置信息应用」，选择 <strong>TrackLab Mobile</strong>。控制端首页的「使用指南」也能打开设置。</p></section></article>
+<article><a href="docs/mobile.png" aria-label="查看大图，保留默认的 400 米"><img src="docs/mobile.png" width="720" height="1440" alt="保留默认的 400 米的安卓截图"></a><section><small>02</small><h2>保留默认的 400 米</h2><p>点「恢复示例」。确认距离 <b>400</b>、配速 <b>6:00</b>、时长 <b>2:24</b>。点底部「准备回放」，允许使用期间的精确位置和通知。</p></section></article>
+<article><a href="docs/ready.png" aria-label="查看大图，打开观察器"><img src="docs/ready.png" width="720" height="1440" alt="打开观察器的安卓截图"></a><section><small>03</small><h2>打开观察器</h2><p>看到「已准备」后，点底部中间的「打开观察器」。现在还没有发送位置，先让另一个应用开始接收。</p></section></article>
+<article><a href="docs/wait.png" aria-label="查看大图，先点「开始观察」"><img src="docs/wait.png" width="720" height="1440" alt="先点「开始观察」的安卓截图"></a><section><small>04</small><h2>先点「开始观察」</h2><p>选择「400 米单圈」，点「开始观察」或「重新观察」，按提示允许权限。等顶部显示「等待示例起点」，此时 0 米是正常的。</p></section></article>
+<article><a href="docs/control.png" aria-label="查看大图，在通知里开始回放"><img src="docs/control.png" width="720" height="1440" alt="在通知里开始回放的安卓截图"></a><section><small>05</small><h2>在通知里开始回放</h2><p>先到控制端点右上角「小窗」，确认观察器和小窗都可见。下拉并展开 <b>TrackLab Mobile</b> 的「已准备」通知，点「开始回放」。上方是观察器自己的通知。</p></section></article>
+<article><a href="docs/live.png" aria-label="查看大图，看距离是否在增加"><img src="docs/live.png" width="720" height="1440" alt="看距离是否在增加的安卓截图"></a><section><small>06</small><h2>看距离是否在增加</h2><p>回到观察器。示例跑完需要 2 分 24 秒，先保持亮屏，不暂停。轨迹应逐渐画出一圈，且「模拟标记」显示「全部」。</p></section></article>
+<article><a href="docs/result.png" aria-label="查看大图，结束观察并导出"><img src="docs/result.png" width="720" height="1440" alt="结束观察并导出的安卓截图"></a><section><small>07</small><h2>结束观察并导出</h2><p>控制端自动结束后，点观察器的「结束观察」→「导出摘要」。再到控制端向上滑，点「导出报告」。重新准备或观察前先保存这两份文件。</p></section></article>
+<article><a href="docs/segments.png" aria-label="查看大图，下一次试试分段变速"><img src="docs/segments.png" width="720" height="1440" alt="下一次试试分段变速的安卓截图"></a><section><small>08</small><h2>下一次试试分段变速</h2><p>点「导入项目」，选随包 <code>samples/test-loop.tracklab</code>。它含两段配速和原始时间，观察器请改选「自定义路线」。</p></section></article></div>
+<aside><h2>核对结果，再恢复正常定位</h2>
+<p>内置单圈应在 392–408 米、142–146 秒、5:45–6:15/公里范围内，所有点均带模拟标记且在示例范围内。连续测试三轮，每轮先保存摘要。<a href="docs/measurements.json">查看 Android 16 测试数据</a>。</p>
+<p><strong>停止后</strong>在开发者选项里取消模拟位置应用。暂停时仍占用 GPS，点「停止」才会释放。异常退出后可重新指定 TrackLab Mobile，再次打开控制端清理，随后取消指定并检查真实定位。</p></aside>
+<aside><h2>保存路线和使用桌面扩展</h2><p>在手机「路线库」中保存参数、再次打开或导出 <code>.tracklab</code> 项目。需要路网生成、自动绕行或转换 GPX、KML 文件时，可用 Windows 桌面版编辑，按 Ctrl+S 保存，再传到手机点「导入项目」。</p></aside></main>
+<footer><a href="assets/licenses/NOTICE.txt">第三方声明</a>　·　<a href="#">回到顶部</a></footer>
+</body></html>

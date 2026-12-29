@@ -26,7 +26,8 @@ foreach ($relative in $common) {
     Copy-Item -LiteralPath (Join-Path $root $relative) -Destination $to -Force
 }
 $source = @($common | Where-Object { $_ -ne 'observer\TrackLabObserver.apk' }) + @('TrackLab.slnx','.gitignore','Directory.Build.props',
-    'observer\AndroidManifest.xml','observer\MainActivity.java','observer\Build.ps1','observer\.gitignore')
+    'observer\AndroidManifest.xml','observer\MainActivity.java','observer\Build.ps1','observer\.gitignore',
+    'observer\PreviewStats.java','observer\PreviewStatsTest.java')
 foreach ($file in Get-ChildItem -LiteralPath 'src','tests','tools' -Recurse -File) {
     $r = $file.FullName.Substring($root.Length+1)
     if ($r -notmatch '\\(bin|obj)\\' -and ($r -match '\.(cs|csproj|ps1|js|html|css|ico|png|manifest|lock.json)$' -or $file.Name -eq 'LICENSE')) { $source += $r }
