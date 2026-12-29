@@ -1,0 +1,12 @@
+.build/
+bin/
+obj/
+out/
+dist/
+*.user
+*.apk
+*.apk.*
+*.jks
+*.keystore
+*.log
+.vs/
