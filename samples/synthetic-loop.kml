@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2">
+  <Document>
+    <name>虚构样例</name>
+    <Placemark>
+      <name>400 米闭环（无时间）</name>
+      <LineString>
+        <coordinates>
+          -0.000584558237,0.000314762127,0
+           0.000584558237,0.000314762127,0
+           0.000584558237,-0.000314762127,0
+          -0.000584558237,-0.000314762127,0
+          -0.000584558237,0.000314762127,0
+        </coordinates>
+      </LineString>
+    </Placemark>
+    <Placemark>
+      <name>400 米闭环（144 秒）</name>
+      <gx:Track>
+        <when>2025-01-01T00:00:00Z</when>
+        <when>2025-01-01T00:00:46.800Z</when>
+        <when>2025-01-01T00:01:12Z</when>
+        <when>2025-01-01T00:01:58.800Z</when>
+        <when>2025-01-01T00:02:24Z</when>
+        <gx:coord>-0.000584558237 0.000314762127 0</gx:coord>
+        <gx:coord>0.000584558237 0.000314762127 0</gx:coord>
+        <gx:coord>0.000584558237 -0.000314762127 0</gx:coord>
+        <gx:coord>-0.000584558237 -0.000314762127 0</gx:coord>
+        <gx:coord>-0.000584558237 0.000314762127 0</gx:coord>
+      </gx:Track>
+    </Placemark>
+  </Document>
+</kml>

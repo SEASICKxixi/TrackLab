@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic local test fixture only. Never upload these artificial features to a map service. -->
+<osm version="0.6" generator="TrackLab">
+  <node id="-1" lat="0.000314762127" lon="-0.000584558237"/>
+  <node id="-2" lat="0.000314762127" lon="0.000584558237"/>
+  <node id="-3" lat="-0.000314762127" lon="0.000584558237"/>
+  <node id="-4" lat="-0.000314762127" lon="-0.000584558237"/>
+  <way id="-5">
+    <nd ref="-1"/>
+    <nd ref="-2"/>
+    <nd ref="-3"/>
+    <nd ref="-4"/>
+    <nd ref="-1"/>
+    <tag k="name" v="虚构测试环线"/>
+    <tag k="leisure" v="track"/>
+    <tag k="sport" v="athletics"/>
+    <tag k="area" v="no"/>
+  </way>
+</osm>

@@ -1,0 +1,37 @@
+{
+  "run": 2,
+  "emulator": "TrackLab_API30",
+  "verified": true,
+  "controller": {
+    "report": "TrackLab / 控制端回放摘要",
+    "version": "1.0.0",
+    "started": "2026-12-20T10:11:07.8336903+08:00",
+    "captured": "2026-12-20T10:13:31.9373901+08:00",
+    "state": "completed",
+    "device": "emulator-5580",
+    "source": "Android 模拟器控制端",
+    "note": "仅记录控制端数据；应用内轨迹和读数需独立核对。",
+    "targetMetres": 400,
+    "targetSeconds": 144,
+    "targetSecondsPerKm": 360,
+    "playedMetres": 400,
+    "activeSeconds": 144,
+    "playedSecondsPerKm": 360,
+    "acknowledgedFixes": 145,
+    "warning": ""
+  },
+  "observer": {
+    "version": 1,
+    "active": true,
+    "pointCount": 287,
+    "exampleMode": true,
+    "ignoredBeforeStart": 2,
+    "repeatedPoints": 4,
+    "distanceMeters": 398.92266273498535,
+    "elapsedSeconds": 143.648157,
+    "paceSecondsPerKm": 360.0902390833313,
+    "maxGapSeconds": 0.996021,
+    "allInsideExample": true,
+    "lastSpeedMps": 2.7779975
+  }
+}

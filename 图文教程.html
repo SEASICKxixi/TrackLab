@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file:">
+<title>TrackLab · 运动模拟图文教程</title>
+<style>
+:root{color-scheme:light;--ink:#143449;--muted:#426071;--green:#007563;--paper:#f4f8f8;--rule:#d6e4e6}
+*{box-sizing:border-box}
+body{font:16px/1.8 "Microsoft YaHei UI","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink);margin:0}
+main,nav,.intro,footer{max-width:1160px;margin:auto;padding-inline:38px}
+header{background:#102f41;color:white}
+nav,.brand,nav div,.flow,.actions,.num{display:flex;align-items:center}
+nav{justify-content:space-between;min-height:70px;gap:12px;flex-wrap:wrap;border-bottom:1px solid #ffffff23}
+.brand{font:700 22px/1.5 Arial;gap:12px}
+nav div{gap:24px;flex-wrap:wrap}
+nav a{color:#c8dfeb;text-decoration:none;font-size:14px}
+nav a:hover,.link:hover{text-decoration:underline}
+.intro{padding-block:36px 42px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{line-height:1.45}
+h1{font-size:clamp(26px,3.1vw,39px);letter-spacing:.02em}
+h2{font-size:26px}
+h3{font-size:21px}
+.intro p{color:#d3e8ee;margin:10px 0 26px;max-width:870px}
+.flow{border:1px solid #ffffff30;background:#ffffff08;border-radius:14px;padding:16px 26px;justify-content:space-between;gap:10px}
+.flow small{color:#94e3cf;display:block;font-size:13px}
+.flow strong{font-size:18px}
+.flow b{color:#6cd9be;font-size:23px}
+section{scroll-margin-top:14px;padding-top:36px}
+.lead{margin:8px 0 18px}
+p{color:var(--muted)}
+strong{color:inherit}
+p strong,li strong{color:var(--ink)}
+code,kbd{font: .94em/1.6 Consolas,"Microsoft YaHei",monospace;overflow-wrap:anywhere;background:#e5f2ee;color:#005c50;border-radius:5px;padding:2px 6px}
+.card{background:white;border:1px solid var(--rule);border-radius:18px;padding:28px;margin:18px 0;display:grid;grid-template-columns:minmax(245px, .77fr) minmax(0,1.38fr);align-items:center;gap:28px;break-inside:avoid}
+.card.single{grid-template-columns:1fr 266px;gap:54px}
+.card p{margin-top:13px}
+.num{font:700 13px/1.4 Segoe UI,sans-serif;color:var(--green);letter-spacing:.09em;gap:8px;margin-bottom:8px}
+.num:before{content:'';width:20px;height:3px;background:#36ab92;border-radius:10px}
+figure{text-align:center}
+figure a{display:block;cursor:zoom-in}
+img{display:block;max-width:100%;height:auto;border-radius:10px;border:1px solid var(--rule);margin:auto}
+a:hover img{outline:2px solid #249782}
+.phone img{width:226px}
+figcaption{font-size:13px;color:#537181;line-height:1.6;margin-top:9px}
+.note{border-left:3px solid #11a285;background:#e8f7f2;border-radius:0 8px 8px 0;padding:12px 16px;margin:14px 0;font-size:15px}
+.warn{border-color:#c88a39;background:#fff6e4;color:#6b4c20}
+li{margin-block:8px}
+ol,ul{padding-inline-start:1.5em;margin:12px 0 0}
+details{background:white;border:1px solid var(--rule);padding:14px 20px;border-radius:12px;margin-block:10px;break-inside:avoid}
+summary{cursor:pointer;font-weight:700}
+details p{margin-top:8px}
+pre{background:#123447;color:#d9f4e7;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;padding:14px 16px;font:14px/1.8 Consolas,monospace}
+footer{color:var(--muted);font-size:14px;margin-block:32px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.link{color:var(--green);font-weight:bold;text-decoration:none}
+@media(max-width:800px){main,nav,.intro,footer{padding-inline:17px}nav{padding-block:14px}nav div{gap:14px}.card,.card.single{grid-template-columns:1fr;padding:20px;gap:18px}.flow{align-items:start;flex-direction:column;padding:18px;gap:4px}.flow b{transform:rotate(90deg);font-size:16px}.intro{padding-block:24px}section{padding-top:24px}h2{font-size:23px}}
+@media print{body{background:white;font-size:12px}header{background:white;color:#143449}nav{display:none}.intro p,.flow small{color:#426071}.intro,section{padding-block:10px}.card{padding:12px;margin:10px 0}.phone img{width:162px}h2{font-size:20px}h3{font-size:17px}details>*{display:block}}
+</style>
+</head>
+<body id="top">
+<header>
+<nav aria-label="目录">
+<span class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 25h15a5 5 0 0 0 0-10H9A4.5 4.5 0 0 1 9 6h14" stroke="#5de0b5" stroke-width="3.6" fill="none"/><circle cx="8" cy="25" r="4" fill="white"/><circle cx="23" cy="6" r="4" fill="white"/></svg>TrackLab</span>
+<div><a href="#check">验证定位</a><a href="#app">打开西工大体育</a><a href="#plan">自定路线</a><a href="#help">启动排错</a></div>
+</nav>
+<div class="intro">
+<h1>在安卓模拟器里测试运动路线</h1>
+<p>电脑上会有两个窗口。用 Windows 窗口规划路线，用手机形状的 Android 窗口运行应用。无需连接实体手机，也不用在 Windows 中双击 APK。</p>
+<div class="flow" aria-label="位置传递过程">
+<div><small>Windows · 发送坐标</small><strong>TrackLab 桌面工具</strong></div><b>→</b>
+<div><small>Android 11 · 提供定位</small><strong>模拟器 emulator-5580</strong></div><b>→</b>
+<div><small>同一台虚拟手机 · 读取位置</small><strong>观察器或西工大体育</strong></div>
+</div>
+</div>
+</header>
+<main>
+<section id="check">
+<h2>一、先用 400 米示例确认定位</h2>
+<p class="lead">在项目根目录找到启动文件。如果使用压缩包，先完整解压并进入 TrackLab 文件夹。点击任意截图可查看原图。</p>
+<article class="card single">
+<div>
+<span class="num">01 / 启动测试环境</span><h3>双击 <code>01-验证模拟定位.cmd</code></h3>
+<p>等待虚拟手机开机。黑色命令窗口里出现 <code>waiting for ADB registration</code> 或 <code>offline</code> 时，脚本会继续等待。看到 <code>Observer ready</code>，并且手机中显示「等待示例起点」，就可以操作了。</p>
+<p>保持观察器在虚拟手机前台。在电脑任务栏切换到 TrackLab，保留默认的 400 米环线、每公里 6 分钟、用时 2 分 24 秒。</p>
+<p class="note">起步前显示 0.0 米很正常。「已略过」表示它忽略了旧位置。只打开 TrackLab.exe 时不会自动启动虚拟手机。</p>
+</div>
+<figure class="phone"><a href="docs/guide-ready.png" target="_blank" rel="noopener"><img src="docs/guide-ready.png" alt="观察器等待示例起点，里程为零"></a><figcaption>虚拟手机 · 观察器已准备好</figcaption></figure>
+</article>
+<article class="card">
+<div>
+<span class="num">02 / 选择设备</span><h3>右上角点「本地预览」</h3>
+<p>在弹出的「回放设备」里，选择第二行 <strong>Android 模拟器 · emulator-5580</strong>。如果列表中暂时没有设备，等 Android 启动完成后重新打开列表。</p>
+<p>原来的「本地预览」只在电脑中演示轨迹，不会把坐标发给手机形状的窗口。</p>
+</div>
+<figure><a href="docs/guide-devices.png" target="_blank" rel="noopener"><img src="docs/guide-devices.png" alt="回放设备菜单，第二行是 Android 模拟器 emulator-5580"></a><figcaption>选择第二行的模拟器</figcaption></figure>
+</article>
+<article class="card">
+<div><span class="num">03 / 确认发送</span><h3>右下角点「开始回放」</h3>
+<p>先核对<a class="link" href="docs/guide-selected.png" target="_blank" rel="noopener">选好设备后的界面</a>。右上角应显示 <code>emulator-5580</code>，右下角应为「开始回放」。</p>
+<p>点击后会出现确认框。核对设备编号、距离和时间，再按一次绿色的<strong>「开始回放」</strong>，这时才开始发送位置。</p>
+</div>
+<figure><a href="docs/guide-confirm.png" target="_blank" rel="noopener"><img src="docs/guide-confirm.png" alt="确认回放到模拟器，目标400米"></a><figcaption>看到确认框时，坐标还未发出</figcaption></figure>
+</article>
+<article class="card single">
+<div><span class="num">04 / 看手机里的结果</span><h3>观察里程和轨迹是否变化</h3>
+<p>观察器会按 Android 收到的 GPS 点绘出路线。一圈约需 2 分 24 秒，回放完毕后点观察器的「结束观察」。截图来自设备实测，一圈约 399 米。</p>
+<p>单圈示例只用于验证定位通路。每个应用自行决定如何筛选和统计位置，所以观察器的结果无法证明另一个应用一定会记录。</p>
+<p class="note">要测试自己画的路线，请使用<a class="link" href="#cmd">普通观察模式</a>。「等待示例起点」模式会忽略其他地点的起点。</p>
+</div>
+<figure class="phone"><a href="docs/observer.png" target="_blank" rel="noopener"><img src="docs/observer.png" alt="实测一圈398.9米及闭合轨迹"></a><figcaption>虚拟手机 · 实测轨迹</figcaption></figure>
+</article>
+</section>
+<section id="app">
+<h2>二、打开模拟器里的「西工大体育」</h2>
+<p class="lead">运动应用和观察器分别读取同一台虚拟手机的系统位置。切换到运动应用后，观察器会停止观察，不需要让它在后台运行。</p>
+<article class="card single">
+<div><span class="num">05 / 切换前台应用</span><h3>双击 <code>02-打开西工大体育.cmd</code></h3>
+<p>先停止上一轮回放。模拟器可以保持打开。脚本会启动或复用专用模拟器，打开已安装的「西工大体育」和电脑上的 TrackLab。按 Alt+Tab 可在两个窗口间切换。</p>
+<p>首次启动时，请自行审阅用户协议和隐私政策，决定是否继续。应用需要联网。只有在获得许可的测试环境下，才使用测试账号并根据提示检查 Android 系统定位和应用位置权限。</p>
+<p class="note warn">截图所示的协议页是本次应用实测到达的位置。未接受协议、登录或开始运动。后续步骤依照使用者描述的运动流程编写，未验证此应用能否记录模拟数据。</p>
+</div>
+<figure class="phone"><a href="docs/guide-app.png" target="_blank" rel="noopener"><img src="docs/guide-app.png" alt="西工大体育的首次启动协议界面"></a><figcaption>虚拟手机 · 应用首次启动页面</figcaption></figure>
+</article>
+<article class="card">
+<div><span class="num">06 / 配合两个窗口</span><h3>分别启动记录和回放</h3>
+<ol>
+<li>先在电脑<a class="link" href="#plan">设好测试区域与路线</a>。内置示例使用虚构坐标，无法代表真实校区。</li>
+<li>在电脑选中 <strong>emulator-5580</strong>，点「开始回放」，暂时停在确认框。</li>
+<li>在模拟器中打开运动功能，按应用提示点「开始运动」。若已开始计时，回到电脑确认回放。</li>
+<li>让目标应用留在虚拟手机前台，核对它自己的轨迹、里程和配速。</li>
+</ol>
+</div>
+<figure><a href="docs/guide-selected.png" target="_blank" rel="noopener"><img src="docs/guide-selected.png" alt="已选择模拟器和开始回放按钮"></a><figcaption>用示例说明按钮位置。实际测试请换成你划定的区域和路线</figcaption></figure>
+</article>
+<p class="note warn"><strong>结束时请分别停止。</strong>先停止 TrackLab 回放，再到应用结束运动，选择「放弃」，不提交。联网应用可能提前同步。选中设备本身不会发送起点，若应用要求先有有效起点，或不支持模拟环境，请停止联测。暂停或停止发送后，模拟器可能保留最后的位置。</p>
+</section>
+<section id="plan">
+<h2>三、设置自己的区域、路线和配速</h2>
+<article class="card">
+<div><span class="num">07 / 路线</span><h3>先圈定范围，再选择路线</h3>
+<p>点「在线地图」，缩放或通过「坐标定位」输入 WGS-84 纬度和经度。点「圈定区域」，依次选至少三个边界点，再点「完成」。</p>
+<ul>
+<li>用「手绘路线」点出路线，或从「导入轨迹」选择 GPX / KML。</li>
+<li>沿路生成需先在「路网」里取得并载入小范围 .osm 文件，再点「生成环线」。</li>
+<li>越界段会标红。有路网时可以预览绕行，也可用「编辑节点」拖动修改。最终核对「全程在指定区域内」。</li></ul>
+</div>
+<figure><a href="docs/guide-area.png" target="_blank" rel="noopener"><img src="docs/guide-area.png" alt="示例场地的边界节点编辑"></a><figcaption>示例场地 · 拖动边界节点，右键删除</figcaption></figure>
+</article>
+<article class="card">
+<div><span class="num">08 / 参数</span><h3>检查右侧的「运动参数」</h3>
+<p><strong>匀速</strong>可以任选距离、配速和时长中的两项。输入 400 米、配速 6:00，可自动得到 2:24。</p>
+<p><strong>分段变速</strong>逐行填写米数和每公里配速，然后点「采用分段合计为全程目标」。匀速和各段允许每公里 3 至 12 分钟。</p>
+<p><strong>文件原速</strong>要求导入的轨迹含连续时间戳。修改路线后要重新计时。建议先本地预览，结束后再选择模拟器。</p>
+</div>
+<figure><a href="docs/guide-segments.png" target="_blank" rel="noopener"><img src="docs/guide-segments.png" alt="分段设置距离与配速"></a><figcaption>分段设置 · 每段 200 米</figcaption></figure>
+</article>
+</section>
+<section id="help">
+<h2>四、启动失败时怎么查</h2>
+<details open><summary>看到 device 'emulator-5580' not found 或 offline</summary>
+<p>请从更新后的文件夹启动 01。新版会等设备注册、连接本机 ADB、系统引导和包管理器就绪。开机期间的 offline 可以等待，设备就绪超时约 180 秒。超过该时间，先看模拟器是否仍在启动或已关闭。日志位于 <code>%LOCALAPPDATA%\TrackLab\Android-API30\emulator-5580.log</code>。</p></details>
+<details><summary>电脑在动，安卓窗口没有变化</summary>
+<p>先核对右上角设备名和回放确认框。检查系统定位、前台应用和位置权限。正在使用自定义路线时应使用普通观察模式。若观察器能收到位置而目标应用仍不记录，请检查测试区域、账号、联网与应用对模拟器的支持。</p></details>
+<details><summary>打开 02 提示未安装应用</summary>
+<p>目标 APK 没有随压缩包分发。这台电脑的专用模拟器已安装，换电脑或重新创建虚拟设备后需在模拟器内安装自己有权使用的 APK。安装在实体手机上的应用无法收到本工具的位置。</p></details>
+<details id="cmd" open><summary>本机可用的 PowerShell 命令</summary>
+<p>按用途任选一行，依次为 400 米验证、启动目标应用、普通观察模式。</p>
+<pre>&amp; '.\Start-Test.ps1' -Sdk 'E:\Android\SDK' -Example
+&amp; '.\Start-Test.ps1' -Sdk 'E:\Android\SDK' -App
+&amp; '.\Start-Test.ps1' -Sdk 'E:\Android\SDK'</pre>
+</details>
+</section>
+</main>
+<footer><span>TrackLab 1.0　·　Windows x64　/　Android 11　·　离线图文教程</span><a class="link" href="#top">返回顶部 ↑</a></footer>
+</body>
+</html>

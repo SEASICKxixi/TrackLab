@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>TrackLab · 运动模拟工具</title>
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="ui.css">
+  <script defer src="vendor/leaflet.js"></script>
+  <script defer src="icons.js"></script>
+  <script defer src="map.js"></script>
+  <script defer src="ui.js"></script>
+</head>
+<body>
+<header class="bar">
+  <h1>
+    <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M8 25h15a5 5 0 0 0 0-10H9A4.5 4.5 0 0 1 9 6h14" stroke="#5de0b5" stroke-width="3.6" fill="none"/>
+      <circle cx="8" cy="25" r="4" fill="white"/><circle cx="23" cy="6" r="4" fill="white"/>
+    </svg>
+    <span>TrackLab</span><small>运动模拟工具</small>
+  </h1>
+  <button id="project" data-lock title="修改项目名称"><span id="projectName">正在加载…</span><span id="dirty" hidden>●</span><i data-i="pencil"></i></button>
+  <nav aria-label="项目管理">
+    <button id="open" data-lock title="打开已保存的项目 (Ctrl+O)"><i data-i="folder"></i>打开</button>
+    <button id="save" data-lock title="将项目保存到本机 (Ctrl+S)"><i data-i="save"></i>保存</button>
+    <button id="report" disabled title="导出上次回放报告"><i data-i="report"></i>导出报告</button>
+  </nav>
+  <button id="deviceTop" title="选择回放设备"><span class="dot"></span><span id="deviceTitle">本地预览</span><i data-i="down"></i></button>
+</header>
+<main>
+  <section class="board" aria-label="路线规划">
+    <div class="tools">
+      <button id="area" data-lock title="在地图上点选测试区域的边界"><i data-i="area"></i>圈定区域</button>
+      <button id="generate" data-lock title="沿区域内的道路和跑道生成环线"><i data-i="loop"></i>生成环线</button>
+      <button id="draw" data-lock title="依次点击地图添加路线点"><i data-i="pencil"></i>手绘路线</button>
+      <button id="import" data-lock title="导入 GPX 或 KML 轨迹"><i data-i="import"></i>导入轨迹</button>
+      <button id="roads" data-lock title="获取、导入路网或手动补线"><i data-i="network"></i>路网<i data-i="down"></i></button>
+      <div class="history">
+        <button id="edit" class="square" data-lock title="调整区域、路线或补线节点" aria-label="编辑节点"><i data-i="nodes"></i></button>
+        <button id="undo" class="square" title="撤销上一次地图编辑 (Ctrl+Z)" aria-label="撤销"><i data-i="undo"></i></button>
+        <button id="redo" class="square" title="重做上一次地图编辑 (Ctrl+Y)" aria-label="重做"><i data-i="redo"></i></button>
+      </div>
+    </div>
+    <div class="mapWrap">
+      <div id="map" aria-label="场地和测试路线，滚轮缩放，按住鼠标平移"></div>
+      <div class="layer-switch floating">
+        <button id="demo" data-lock aria-pressed="true" title="查看或重载离线演示场地"><i data-i="stadium"></i>示例场地</button>
+        <button id="online" data-lock aria-pressed="false" title="切换到在线 OpenStreetMap 地图"><i data-i="map"></i>在线地图</button>
+      </div>
+      <button id="locate" class="floating" hidden><i data-i="pin"></i>坐标定位</button>
+      <button id="layers" class="floating square" title="显示或隐藏路网及补线" aria-label="显示或隐藏路网及补线" aria-pressed="false"><i data-i="layers"></i></button>
+      <div id="zoomPanel" class="floating">
+        <button class="square" id="fit" title="查看全部 (F)" aria-label="查看全部"><i data-i="fit"></i></button>
+        <button class="square" id="zoomIn" title="放大" aria-label="放大"><i data-i="plus"></i></button>
+        <button class="square" id="zoomOut" title="缩小" aria-label="缩小"><i data-i="minus"></i></button>
+      </div>
+      <div id="drawPanel" class="floating" hidden>
+        <div><strong id="drawTitle"></strong><small id="drawInfo"></small></div>
+        <div class="actionGroup">
+          <button id="cancelEdit">取消</button>
+          <button id="openLine" class="outline" hidden>保留开放路线</button>
+          <button id="finish" class="primary">完成</button>
+        </div>
+      </div>
+      <div id="flash" class="floating" role="status" hidden></div>
+    </div>
+    <div class="legend">
+      <span><b class="borderKey"></b>测试范围</span>
+      <span><b class="lineKey"></b>规划路线</span>
+      <span id="hazard" hidden><b class="hazardKey"></b>越界</span>
+      <span id="networkLegend" hidden><b class="networkKey"></b>路网</span>
+      <span id="extraLegend" hidden><b class="extraKey"></b>补线</span>
+      <span id="locationLegend" hidden><b class="markerKey"></b>当前位置</span>
+      <small id="credit">虚构场地 · 离线示例</small>
+    </div>
+  </section>
+  <aside id="settings" aria-label="回放设置">
+    <div class="pane">
+      <div class="heading">
+        <h2>运动参数</h2>
+        <button id="reset" class="mutedLink" data-lock title="恢复示例参数"><i data-i="reset"></i>重置</button>
+      </div>
+      <label class="label">配速模式</label>
+      <div class="seg" id="modes" role="group" aria-label="配速模式">
+        <button data-mode="steady" data-lock aria-pressed="true">匀速</button>
+        <button data-mode="segments" data-lock aria-pressed="false">分段变速</button>
+        <button data-mode="original" data-lock aria-pressed="false">文件原速</button>
+      </div>
+      <div id="steady">
+        <label class="label" for="pair">设定两项，自动计算另一项</label>
+        <div class="selectBox"><select id="pair" data-lock>
+          <option value="paceDistance">距离 + 配速</option>
+          <option value="paceTime">配速 + 时长</option>
+          <option value="distanceTime">距离 + 时长</option>
+        </select><i data-i="down"></i></div>
+      </div>
+      <div id="fixedParams" class="params">
+        <label><span><i data-i="distance"></i>距离</span><em>自动</em><div class="value"><input id="distance" data-lock type="text" autocomplete="off" inputmode="decimal" maxlength="11" aria-label="距离，米"><small>米</small></div></label>
+        <label><span><i data-i="pace"></i>配速</span><em>自动</em><div class="value"><input id="pace" data-lock type="text" autocomplete="off" maxlength="6" placeholder="6:00" aria-label="每公里配速，分:秒"><small>分/公里</small></div></label>
+        <label><span><i data-i="clock"></i>时长</span><em>自动</em><div class="value"><input id="duration" data-lock type="text" autocomplete="off" maxlength="9" placeholder="2:24" aria-label="时长，分:秒或时:分:秒"><small>分:秒</small></div></label>
+      </div>
+      <div id="segmentPanel" hidden>
+        <div class="segmentRow headingRow"><span>段</span><span>距离 (米)</span><span>配速 (分:秒)</span></div>
+        <div id="segmentRows"></div>
+        <button id="addSegment" class="link" data-lock><i data-i="plus"></i>添加分段</button>
+        <div id="sumSegments"></div>
+      </div>
+      <p id="paramTip" class="hint"></p>
+    </div>
+    <div class="pane routePane">
+      <div class="heading"><h2>路线检查</h2><button class="mutedLink" id="editRoute" data-lock><i data-i="nodes"></i>编辑节点</button></div>
+      <div class="stats">
+        <div><small id="lapLabel">单圈长度</small><strong id="lapValue">—</strong></div>
+        <div><small id="lapsLabel">预计圈数</small><strong id="lapsValue">—</strong></div>
+      </div>
+      <div id="checkBox" class="checkBox" role="status">
+        <div><i data-i="check"></i><span id="checkTitle">正在检查</span></div>
+        <p id="checkText"></p>
+        <div class="inlineActions">
+          <button id="detour" class="outline" data-lock hidden>自动绕行</button>
+          <button id="addRoad" class="outline" data-lock hidden>手动补线</button>
+          <button id="fixMode" class="outline" data-lock hidden>改用匀速</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+</main>
+<footer>
+  <div class="console">
+    <div class="timeline">
+      <div>
+        <span class="transport"><span class="dot"></span><b id="runState">等待预览</b></span>
+        <span id="meterStats"></span>
+        <span class="time"><b id="elapsed">00:00</b> / <span id="total">--:--</span></span>
+      </div>
+      <progress id="progress" max="1" value="0" aria-label="回放进度"></progress>
+    </div>
+    <button class="outline" id="stop" disabled><i data-i="stop"></i>停止</button>
+    <button class="primary" id="start" disabled><i data-i="play"></i><span>开始预览</span></button>
+  </div>
+  <div class="statusLine">
+    <i data-i="info"></i><span id="statusMsg" role="status">正在连接桌面工具…</span>
+    <small id="version">TrackLab</small>
+  </div>
+</footer>
+<dialog id="modal" aria-labelledby="modalTitle">
+  <div class="dialog-head"><h2 id="modalTitle"></h2><button id="dismiss" class="square" aria-label="关闭"><i data-i="x"></i></button></div>
+  <div id="modalBody"></div>
+  <div id="modalActions"></div>
+</dialog>
+</body>
+</html>
